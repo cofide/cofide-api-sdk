@@ -1,16 +1,17 @@
 // Copyright 2025 Cofide Limited.
 // SPDX-License-Identifier: Apache-2.0
 
-package fake
+package clientset
 
 import (
 	"testing"
 
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 	"github.com/stretchr/testify/require"
 )
 
 func TestFakeClientSet(t *testing.T) {
-	client := New(nil)
+	client := New(t, fakeconnect.New())
 	require.NotNil(t, client)
 	require.NotNil(t, client.AgentV1Alpha1())
 	require.NotNil(t, client.AuditV1Alpha1())

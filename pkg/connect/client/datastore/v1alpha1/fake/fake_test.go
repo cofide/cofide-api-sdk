@@ -11,7 +11,7 @@ import (
 	"time"
 
 	client "github.com/cofide/cofide-api-sdk/pkg/connect/client/datastore/v1alpha1"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	datastorev1alpha1 "github.com/cofide/cofide-api-sdk/gen/go/proto/connect/datastore_service/v1alpha1"

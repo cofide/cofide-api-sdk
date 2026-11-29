@@ -8,8 +8,8 @@ import (
 
 	trustzoneserversvcpb "github.com/cofide/cofide-api-sdk/gen/go/proto/connect/trust_zone_server_service/v1alpha1"
 	trustzoneserverpb "github.com/cofide/cofide-api-sdk/gen/go/proto/trust_zone_server/v1alpha1"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
 	trustzoneserverv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/trustzoneserver/v1alpha1"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -86,8 +86,8 @@ func (c *fakeTrustZoneServerClient) trustZoneServerMatches(trustZoneServer *trus
 		// Otherwise filter by the org ID of a linked trust zone (if one exists)
 		serverOrgId := trustZoneServer.GetOrgId()
 		if serverOrgId == "" {
-			trustZone, ok := c.fake.TrustZones[trustZoneServer.GetTrustZoneId()]
-			if ok {
+			trustZone, err := c.fake.TrustZones.Get(trustZoneServer.GetTrustZoneId())
+			if err == nil {
 				serverOrgId = trustZone.GetOrgId()
 			}
 		}

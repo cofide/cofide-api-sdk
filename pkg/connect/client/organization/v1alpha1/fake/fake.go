@@ -8,8 +8,8 @@ import (
 
 	organizationsvcpb "github.com/cofide/cofide-api-sdk/gen/go/proto/connect/organization_service/v1alpha1"
 	organizationpb "github.com/cofide/cofide-api-sdk/gen/go/proto/organization/v1alpha1"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
 	organizationv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/organization/v1alpha1"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"

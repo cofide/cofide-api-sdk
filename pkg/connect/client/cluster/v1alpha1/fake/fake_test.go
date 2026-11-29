@@ -8,8 +8,8 @@ import (
 	"testing"
 
 	clusterpb "github.com/cofide/cofide-api-sdk/gen/go/proto/cluster/v1alpha1"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
 	"github.com/cofide/cofide-api-sdk/pkg/connect/client/test"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -24,7 +24,7 @@ func Test_fakeClusterClient_CreateCluster(t *testing.T) {
 	_, err := client.CreateCluster(ctx, cluster)
 	require.Error(t, err)
 
-	fake.TrustZones[test.FakeTrustZoneID] = test.FakeTrustZone()
+	require.NoError(t, fake.TrustZones.Seed(test.FakeTrustZoneID, test.FakeTrustZoneV1Beta1()))
 
 	createdCluster, err := client.CreateCluster(ctx, cluster)
 	require.NoError(t, err)
@@ -90,7 +90,7 @@ func Test_fakeClusterClient_UpdateCluster(t *testing.T) {
 	_, err := client.UpdateCluster(ctx, cluster)
 	require.Error(t, err)
 
-	fake.TrustZones[test.FakeTrustZoneID] = test.FakeTrustZone()
+	require.NoError(t, fake.TrustZones.Seed(test.FakeTrustZoneID, test.FakeTrustZoneV1Beta1()))
 	fake.Clusters[test.FakeClusterID] = cluster
 
 	cluster = clone(cluster)

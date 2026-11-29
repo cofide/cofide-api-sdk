@@ -8,9 +8,9 @@ import (
 
 	crdcpb "github.com/cofide/cofide-api-sdk/gen/go/cofide/cloud_discovery_config/v1alpha1"
 	crdcv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/clouddiscoveryconfig/v1alpha1"
-	fakepagination "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/client/pagination"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
 	"github.com/cofide/cofide-api-sdk/pkg/connect/client/pagination"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
+	fakepagination "github.com/cofide/cofide-api-sdk/pkg/connect/fake/pagination"
 	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"

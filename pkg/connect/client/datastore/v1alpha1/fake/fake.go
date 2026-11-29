@@ -7,7 +7,7 @@ import (
 	"context"
 	"sync"
 
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 
 	client "github.com/cofide/cofide-api-sdk/pkg/connect/client/datastore/v1alpha1"
 

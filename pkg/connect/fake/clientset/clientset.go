@@ -1,9 +1,12 @@
 // Copyright 2025 Cofide Limited.
 // SPDX-License-Identifier: Apache-2.0
 
-package fake
+// Package clientset provides a Connect ClientSet for tests, connected to a fake Connect.
+package clientset
 
 import (
+	"testing"
+
 	"github.com/cofide/cofide-api-sdk/pkg/connect/client"
 	agentv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/agent/v1alpha1"
 	fakeagentv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/agent/v1alpha1/fake"
@@ -21,7 +24,6 @@ import (
 	fakedatastorev1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/datastore/v1alpha1/fake"
 	exchangepolicyv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/exchangepolicy/v1alpha1"
 	fakeexchangepolicyv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/exchangepolicy/v1alpha1/fake"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
 	federationV1Alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/federation/v1alpha1"
 	fakefederationV1Alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/federation/v1alpha1/fake"
 	identityv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/identity/v1alpha1"
@@ -30,17 +32,22 @@ import (
 	fakeorganizationv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/organization/v1alpha1/fake"
 	rolebindingv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/rolebinding/v1alpha1"
 	fakerolebindingv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/rolebinding/v1alpha1/fake"
-	trustzonev1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/trustzone/v1alpha1"
-	faketrustzonev1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/trustzone/v1alpha1/fake"
-	trustzonev1beta1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/trustzone/v1beta1"
-	faketrustzonev1beta1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/trustzone/v1beta1/fake"
 	trustzoneserverv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/trustzoneserver/v1alpha1"
 	faketrustzoneserverv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/trustzoneserver/v1alpha1/fake"
 	workloadv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/workload/v1alpha1"
 	fakeworkloadv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/workload/v1alpha1/fake"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
+	fakeserver "github.com/cofide/cofide-api-sdk/pkg/connect/fake/server"
+	faketrustzonev1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/fake/trustzone/v1alpha1"
+	faketrustzonev1beta1 "github.com/cofide/cofide-api-sdk/pkg/connect/fake/trustzone/v1beta1"
 )
 
+// fakeClientSet embeds the real ClientSet, connected to the fake Connect's handlers, which serves every service that has
+// a fake handler. The fields override it for the services that still have fake clients instead, and go as each service
+// moves to a fake handler.
 type fakeClientSet struct {
+	client.ClientSet
+
 	agentV1Alpha1             agentv1alpha1.AgentClient
 	auditV1Alpha1             auditv1alpha1.AuditClient
 	exchangePolicyV1Alpha1    exchangepolicyv1alpha1.ExchangePolicyClient
@@ -53,15 +60,19 @@ type fakeClientSet struct {
 	identityV1Alpha1          identityv1alpha1.IdentityClient
 	organizationV1Alpha1      organizationv1alpha1.OrganizationClient
 	roleBindingV1Alpha1       rolebindingv1alpha1.RoleBindingClient
-	trustZoneV1Alpha1         trustzonev1alpha1.TrustZoneClient
-	trustZoneV1Beta1          trustzonev1beta1.TrustZoneClient
 	trustZoneServerV1Alpha1   trustzoneserverv1alpha1.TrustZoneServerClient
 	workloadV1Alpha1          workloadv1alpha1.WorkloadClient
 }
 
-// New instantiates a new ClientSet that fakes communication with a Connect API.
-func New(fake *fakeconnect.FakeConnect) client.ClientSet {
+// New instantiates a new ClientSet that fakes communication with a Connect API. Services with fake handlers use the
+// real clients, connected to the handlers on a test server, which is closed when the test ends.
+func New(t testing.TB, fake *fakeconnect.FakeConnect) client.ClientSet {
+	conn := fakeserver.Serve(t,
+		faketrustzonev1alpha1.Handler(fake),
+		faketrustzonev1beta1.Handler(fake),
+	)
 	return &fakeClientSet{
+		ClientSet:                 client.New(conn),
 		agentV1Alpha1:             fakeagentv1alpha1.New(fake),
 		auditV1Alpha1:             fakeauditv1alpha1.New(fake),
 		exchangePolicyV1Alpha1:    fakeexchangepolicyv1alpha1.New(fake),
@@ -74,8 +85,6 @@ func New(fake *fakeconnect.FakeConnect) client.ClientSet {
 		identityV1Alpha1:          fakeidentityv1alpha1.New(fake),
 		organizationV1Alpha1:      fakeorganizationv1alpha1.New(fake),
 		roleBindingV1Alpha1:       fakerolebindingv1alpha1.New(fake),
-		trustZoneV1Alpha1:         faketrustzonev1alpha1.New(fake),
-		trustZoneV1Beta1:          faketrustzonev1beta1.New(fake),
 		trustZoneServerV1Alpha1:   faketrustzoneserverv1alpha1.New(fake),
 		workloadV1Alpha1:          fakeworkloadv1alpha1.New(fake),
 	}
@@ -127,14 +136,6 @@ func (c *fakeClientSet) OrganizationV1Alpha1() organizationv1alpha1.Organization
 
 func (c *fakeClientSet) RoleBindingV1Alpha1() rolebindingv1alpha1.RoleBindingClient {
 	return c.roleBindingV1Alpha1
-}
-
-func (c *fakeClientSet) TrustZoneV1Alpha1() trustzonev1alpha1.TrustZoneClient {
-	return c.trustZoneV1Alpha1
-}
-
-func (c *fakeClientSet) TrustZoneV1Beta1() trustzonev1beta1.TrustZoneClient {
-	return c.trustZoneV1Beta1
 }
 
 func (c *fakeClientSet) TrustZoneServerV1Alpha1() trustzoneserverv1alpha1.TrustZoneServerClient {

@@ -9,8 +9,8 @@ import (
 
 	agentpb "github.com/cofide/cofide-api-sdk/gen/go/proto/agent/v1alpha1"
 	federatedservicepb "github.com/cofide/cofide-api-sdk/gen/go/proto/federated_service/v1alpha1"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
 	"github.com/cofide/cofide-api-sdk/pkg/connect/client/test"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/metadata"
@@ -24,7 +24,7 @@ func Test_fakeAgentClient_CreateAgentJoinToken(t *testing.T) {
 	_, err := client.CreateAgentJoinToken(ctx, test.FakeClusterID, test.FakeTrustZoneID)
 	require.Error(t, err)
 
-	fake.TrustZones[test.FakeTrustZoneID] = test.FakeTrustZone()
+	require.NoError(t, fake.TrustZones.Seed(test.FakeTrustZoneID, test.FakeTrustZoneV1Beta1()))
 
 	_, err = client.CreateAgentJoinToken(ctx, test.FakeClusterID, test.FakeTrustZoneID)
 	require.Error(t, err)

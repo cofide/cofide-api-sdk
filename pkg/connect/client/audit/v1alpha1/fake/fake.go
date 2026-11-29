@@ -12,9 +12,9 @@ import (
 	auditpb "github.com/cofide/cofide-api-sdk/gen/go/proto/audit/v1alpha1"
 	auditsvcpb "github.com/cofide/cofide-api-sdk/gen/go/proto/connect/audit_service/v1alpha1"
 	auditv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/audit/v1alpha1"
-	fakepagination "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/client/pagination"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
 	"github.com/cofide/cofide-api-sdk/pkg/connect/client/pagination"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
+	fakepagination "github.com/cofide/cofide-api-sdk/pkg/connect/fake/pagination"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )

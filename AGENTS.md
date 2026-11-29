@@ -47,7 +47,7 @@ The project follows a strict layered pattern:
 
 ### Fake clients
 
-`pkg/connect/client/fake/` contains fake implementations of every service client for use in tests. These implement the same interfaces as the real clients. Test utilities live in `pkg/connect/client/test/`.
+`pkg/connect/fake/` contains a fake Connect for use in tests. Services that have been converted to it, such as trust zones, are fake connect-go handlers in `pkg/connect/fake/<name>/<version>/`, which the real clients call through a test server; `pkg/connect/fake/clientset` returns a `ClientSet` connected to them. Services not yet converted have fake clients in `pkg/connect/client/<name>/<version>/fake/`, which implement the same interfaces as the real clients. Test utilities live in `pkg/connect/client/test/`.
 
 ### Key files
 
@@ -63,7 +63,7 @@ When adding a new service, the typical flow is:
 1. Add proto definition under `proto/cofide/<name>/<version>/` (new services belong with the new APIs, not under `proto/connect/` with the old ones)
 2. Run `just proto-gen` to generate stubs in `gen/`
 3. Create a wrapper client package at `pkg/connect/client/<service_name>/v1alpha1/`
-4. Add fake implementation in `pkg/connect/client/fake/`
+4. Add a fake handler in `pkg/connect/fake/<name>/<version>/`, following the trust zone handlers
 5. Register the new client in `ClientSet` interface and `clientSet` struct in `clientset.go`
 
 ## API linting

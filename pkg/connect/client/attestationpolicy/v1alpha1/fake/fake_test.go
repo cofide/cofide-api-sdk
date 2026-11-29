@@ -9,8 +9,8 @@ import (
 
 	attestationpolicypb "github.com/cofide/cofide-api-sdk/gen/go/proto/attestation_policy/v1alpha1"
 	"github.com/cofide/cofide-api-sdk/gen/go/proto/connect/attestation_policy_service/v1alpha1"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
 	"github.com/cofide/cofide-api-sdk/pkg/connect/client/test"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -104,7 +104,7 @@ func Test_fakeAttestationPolicyClient_UpdateAttestationPolicy(t *testing.T) {
 	_, err := client.UpdateAttestationPolicy(ctx, policy)
 	require.Error(t, err)
 
-	fake.TrustZones[test.FakeTrustZoneID] = test.FakeTrustZone()
+	require.NoError(t, fake.TrustZones.Seed(test.FakeTrustZoneID, test.FakeTrustZoneV1Beta1()))
 	fake.AttestationPolicies[test.FakeAttestationPolicyID] = policy
 
 	policy = clone(policy)

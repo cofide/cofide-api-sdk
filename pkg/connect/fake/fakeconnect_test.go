@@ -1,4 +1,4 @@
-package fakeconnect
+package fake
 
 import (
 	"slices"

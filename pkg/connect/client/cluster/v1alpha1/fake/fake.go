@@ -9,7 +9,7 @@ import (
 	clusterpb "github.com/cofide/cofide-api-sdk/gen/go/proto/cluster/v1alpha1"
 	clustersvcpb "github.com/cofide/cofide-api-sdk/gen/go/proto/connect/cluster_service/v1alpha1"
 	clusterv1alpha1 "github.com/cofide/cofide-api-sdk/pkg/connect/client/cluster/v1alpha1"
-	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/connect"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -94,7 +94,7 @@ func (c *fakeClusterClient) UpdateCluster(ctx context.Context, cluster *clusterp
 	if _, ok := c.fake.Clusters[cluster.GetId()]; !ok {
 		return nil, status.Error(codes.NotFound, "")
 	}
-	if _, ok := c.fake.TrustZones[cluster.GetTrustZoneId()]; !ok {
+	if !c.fake.TrustZones.Exists(cluster.GetTrustZoneId()) {
 		return nil, status.Error(codes.InvalidArgument, "")
 	}
 	c.fake.Clusters[cluster.GetId()] = clone(cluster)

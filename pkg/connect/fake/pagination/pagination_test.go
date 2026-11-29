@@ -6,8 +6,8 @@ package pagination_test
 import (
 	"testing"
 
-	fakepagination "github.com/cofide/cofide-api-sdk/pkg/connect/client/fake/client/pagination"
 	"github.com/cofide/cofide-api-sdk/pkg/connect/client/pagination"
+	fakepagination "github.com/cofide/cofide-api-sdk/pkg/connect/fake/pagination"
 	"github.com/stretchr/testify/assert"
 )
 
