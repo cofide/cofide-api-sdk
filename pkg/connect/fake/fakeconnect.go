@@ -59,6 +59,8 @@ type FakeConnect struct {
 	CloudAccounts         map[string]*cloudaccountpb.CloudAccount
 	CloudDiscoveryConfigs map[string]*crdcpb.CloudDiscoveryConfig
 
+	interceptors interceptors
+
 	// RejectedWorkloads are the published workloads that Connect would never accept. The real API drops these without
 	// telling the publisher, so the fake records them here to let tests check that none were published.
 	RejectedWorkloads []*workloadpb.Workload

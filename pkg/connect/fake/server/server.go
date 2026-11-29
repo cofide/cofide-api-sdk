@@ -14,6 +14,7 @@ import (
 	"testing"
 
 	"connectrpc.com/connect"
+	fakeconnect "github.com/cofide/cofide-api-sdk/pkg/connect/fake"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
@@ -24,15 +25,16 @@ type Handler func(opts ...connect.HandlerOption) (string, http.Handler)
 
 // Serve serves handlers on a test server, closed when the test ends, and returns a gRPC client connection to it.
 //
-// The server speaks unencrypted HTTP/2, which gRPC clients need.
+// The server speaks unencrypted HTTP/2, which gRPC clients need. Calls pass through the fake Connect's interceptor,
+// which lets tests inject failures.
 //
 // A handler that panics fails the test, rather than showing up only as a transport error in the client. Once the module
 // requires Go 1.27, httptest.NewTestServer and Start could replace NewUnstartedServer.
-func Serve(t testing.TB, handlers ...Handler) *grpc.ClientConn {
+func Serve(t testing.TB, fake *fakeconnect.FakeConnect, handlers ...Handler) *grpc.ClientConn {
 	t.Helper()
 
 	opts := []connect.HandlerOption{
-		connect.WithInterceptors(statusErrors{}),
+		connect.WithInterceptors(statusErrors{}, fake.Interceptor()),
 		connect.WithRecover(func(_ context.Context, spec connect.Spec, _ http.Header, r any) error {
 			t.Errorf("fake Connect handler for %s panicked: %v\n%s", spec.Procedure, r, debug.Stack())
 			return connect.NewError(connect.CodeInternal, fmt.Errorf("handler panicked: %v", r))

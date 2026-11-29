@@ -67,7 +67,7 @@ type fakeClientSet struct {
 // New instantiates a new ClientSet that fakes communication with a Connect API. Services with fake handlers use the
 // real clients, connected to the handlers on a test server, which is closed when the test ends.
 func New(t testing.TB, fake *fakeconnect.FakeConnect) client.ClientSet {
-	conn := fakeserver.Serve(t,
+	conn := fakeserver.Serve(t, fake,
 		faketrustzonev1alpha1.Handler(fake),
 		faketrustzonev1beta1.Handler(fake),
 	)
