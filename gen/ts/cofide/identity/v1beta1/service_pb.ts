@@ -21,7 +21,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cofide/identity/v1beta1/service.proto.
  */
 export const file_cofide_identity_v1beta1_service: GenFile = /*@__PURE__*/
-  fileDesc("CiVjb2ZpZGUvaWRlbnRpdHkvdjFiZXRhMS9zZXJ2aWNlLnByb3RvEhdjb2ZpZGUuaWRlbnRpdHkudjFiZXRhMSIuChJHZXRJZGVudGl0eVJlcXVlc3QSGAoLaWRlbnRpdHlfaWQYASABKAlCA+BBAiJKChNHZXRJZGVudGl0eVJlc3BvbnNlEjMKCGlkZW50aXR5GAEgASgLMiEuY29maWRlLmlkZW50aXR5LnYxYmV0YTEuSWRlbnRpdHki3AIKFUxpc3RJZGVudGl0aWVzUmVxdWVzdBJKCgZmaWx0ZXIYASABKAsyNS5jb2ZpZGUuaWRlbnRpdHkudjFiZXRhMS5MaXN0SWRlbnRpdGllc1JlcXVlc3QuRmlsdGVyQgPgQQESRgoKcGFnaW5hdGlvbhgCIAEoCzItLmNvZmlkZS5jb21tb24ucGFnaW5hdGlvbi52MWJldGExLlBhZ2VSZXF1ZXN0QgPgQQEargEKBkZpbHRlchIUCgdvcmdfaWRzGAEgAygJQgPgQQESGwoOdHJ1c3Rfem9uZV9pZHMYAiADKAlCA+BBARIYCgtjbHVzdGVyX2lkcxgDIAMoCUID4EEBEiMKFmF0dGVzdGF0aW9uX3BvbGljeV9pZHMYBCADKAlCA+BBARIZCgx3b3JrbG9hZF9pZHMYBSADKAlCA+BBARIXCgpzcGlmZmVfaWRzGAYgAygJQgPgQQEikwEKFkxpc3RJZGVudGl0aWVzUmVzcG9uc2USNQoKaWRlbnRpdGllcxgBIAMoCzIhLmNvZmlkZS5pZGVudGl0eS52MWJldGExLklkZW50aXR5EkIKCnBhZ2luYXRpb24YAiABKAsyLi5jb2ZpZGUuY29tbW9uLnBhZ2luYXRpb24udjFiZXRhMS5QYWdlUmVzcG9uc2Uy7gEKD0lkZW50aXR5U2VydmljZRJoCgtHZXRJZGVudGl0eRIrLmNvZmlkZS5pZGVudGl0eS52MWJldGExLkdldElkZW50aXR5UmVxdWVzdBosLmNvZmlkZS5pZGVudGl0eS52MWJldGExLkdldElkZW50aXR5UmVzcG9uc2UScQoOTGlzdElkZW50aXRpZXMSLi5jb2ZpZGUuaWRlbnRpdHkudjFiZXRhMS5MaXN0SWRlbnRpdGllc1JlcXVlc3QaLy5jb2ZpZGUuaWRlbnRpdHkudjFiZXRhMS5MaXN0SWRlbnRpdGllc1Jlc3BvbnNlQkFaP2dpdGh1Yi5jb20vY29maWRlL2NvZmlkZS1hcGktc2RrL2dlbi9nby9jb2ZpZGUvaWRlbnRpdHkvdjFiZXRhMWIGcHJvdG8z", [file_cofide_common_pagination_v1beta1_pagination, file_cofide_identity_v1beta1_identity, file_google_api_field_behavior]);
+  fileDesc("CiVjb2ZpZGUvaWRlbnRpdHkvdjFiZXRhMS9zZXJ2aWNlLnByb3RvEhdjb2ZpZGUuaWRlbnRpdHkudjFiZXRhMSIuChJHZXRJZGVudGl0eVJlcXVlc3QSGAoLaWRlbnRpdHlfaWQYASABKAlCA+BBAiJKChNHZXRJZGVudGl0eVJlc3BvbnNlEjMKCGlkZW50aXR5GAEgASgLMiEuY29maWRlLmlkZW50aXR5LnYxYmV0YTEuSWRlbnRpdHkimQMKFUxpc3RJZGVudGl0aWVzUmVxdWVzdBJKCgZmaWx0ZXIYASABKAsyNS5jb2ZpZGUuaWRlbnRpdHkudjFiZXRhMS5MaXN0SWRlbnRpdGllc1JlcXVlc3QuRmlsdGVyQgPgQQESRgoKcGFnaW5hdGlvbhgCIAEoCzItLmNvZmlkZS5jb21tb24ucGFnaW5hdGlvbi52MWJldGExLlBhZ2VSZXF1ZXN0QgPgQQEa6wEKBkZpbHRlchIZCgxpZGVudGl0eV9pZHMYASADKAlCA+BBARIUCgdvcmdfaWRzGAIgAygJQgPgQQESGwoOdHJ1c3Rfem9uZV9pZHMYAyADKAlCA+BBARIYCgtjbHVzdGVyX2lkcxgEIAMoCUID4EEBEiMKFmF0dGVzdGF0aW9uX3BvbGljeV9pZHMYBSADKAlCA+BBARIgChNleGNoYW5nZV9wb2xpY3lfaWRzGAYgAygJQgPgQQESGQoMd29ya2xvYWRfaWRzGAcgAygJQgPgQQESFwoKc3BpZmZlX2lkcxgIIAMoCUID4EEBIpMBChZMaXN0SWRlbnRpdGllc1Jlc3BvbnNlEjUKCmlkZW50aXRpZXMYASADKAsyIS5jb2ZpZGUuaWRlbnRpdHkudjFiZXRhMS5JZGVudGl0eRJCCgpwYWdpbmF0aW9uGAIgASgLMi4uY29maWRlLmNvbW1vbi5wYWdpbmF0aW9uLnYxYmV0YTEuUGFnZVJlc3BvbnNlMu4BCg9JZGVudGl0eVNlcnZpY2USaAoLR2V0SWRlbnRpdHkSKy5jb2ZpZGUuaWRlbnRpdHkudjFiZXRhMS5HZXRJZGVudGl0eVJlcXVlc3QaLC5jb2ZpZGUuaWRlbnRpdHkudjFiZXRhMS5HZXRJZGVudGl0eVJlc3BvbnNlEnEKDkxpc3RJZGVudGl0aWVzEi4uY29maWRlLmlkZW50aXR5LnYxYmV0YTEuTGlzdElkZW50aXRpZXNSZXF1ZXN0Gi8uY29maWRlLmlkZW50aXR5LnYxYmV0YTEuTGlzdElkZW50aXRpZXNSZXNwb25zZUJBWj9naXRodWIuY29tL2NvZmlkZS9jb2ZpZGUtYXBpLXNkay9nZW4vZ28vY29maWRlL2lkZW50aXR5L3YxYmV0YTFiBnByb3RvMw", [file_cofide_common_pagination_v1beta1_pagination, file_cofide_identity_v1beta1_identity, file_google_api_field_behavior]);
 
 /**
  * GetIdentityRequest is the request for GetIdentity.
@@ -102,44 +102,58 @@ export const ListIdentitiesRequestSchema: GenMessage<ListIdentitiesRequest> = /*
  */
 export type ListIdentitiesRequest_Filter = Message<"cofide.identity.v1beta1.ListIdentitiesRequest.Filter"> & {
   /**
+   * Return only identities with one of these IDs.
+   *
+   * @generated from field: repeated string identity_ids = 1;
+   */
+  identityIds: string[];
+
+  /**
    * Return only identities belonging to one of these organizations.
    *
-   * @generated from field: repeated string org_ids = 1;
+   * @generated from field: repeated string org_ids = 2;
    */
   orgIds: string[];
 
   /**
    * Return only identities issued in one of these trust zones.
    *
-   * @generated from field: repeated string trust_zone_ids = 2;
+   * @generated from field: repeated string trust_zone_ids = 3;
    */
   trustZoneIds: string[];
 
   /**
    * Return only identities issued in one of these clusters.
    *
-   * @generated from field: repeated string cluster_ids = 3;
+   * @generated from field: repeated string cluster_ids = 4;
    */
   clusterIds: string[];
 
   /**
    * Return only identities derived from one of these attestation policies.
    *
-   * @generated from field: repeated string attestation_policy_ids = 4;
+   * @generated from field: repeated string attestation_policy_ids = 5;
    */
   attestationPolicyIds: string[];
 
   /**
+   * Return only identities derived from one of these exchange policies.
+   *
+   * @generated from field: repeated string exchange_policy_ids = 6;
+   */
+  exchangePolicyIds: string[];
+
+  /**
    * Return only identities issued to one of these workloads.
    *
-   * @generated from field: repeated string workload_ids = 5;
+   * @generated from field: repeated string workload_ids = 7;
    */
   workloadIds: string[];
 
   /**
    * Return only identities with one of these SPIFFE IDs.
    *
-   * @generated from field: repeated string spiffe_ids = 6;
+   * @generated from field: repeated string spiffe_ids = 8;
    */
   spiffeIds: string[];
 };

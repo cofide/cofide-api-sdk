@@ -236,18 +236,22 @@ func (x *ListIdentitiesResponse) GetPagination() *v1beta1.PageResponse {
 // is set.
 type ListIdentitiesRequest_Filter struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// Return only identities with one of these IDs.
+	IdentityIds []string `protobuf:"bytes,1,rep,name=identity_ids,json=identityIds,proto3" json:"identity_ids,omitempty"`
 	// Return only identities belonging to one of these organizations.
-	OrgIds []string `protobuf:"bytes,1,rep,name=org_ids,json=orgIds,proto3" json:"org_ids,omitempty"`
+	OrgIds []string `protobuf:"bytes,2,rep,name=org_ids,json=orgIds,proto3" json:"org_ids,omitempty"`
 	// Return only identities issued in one of these trust zones.
-	TrustZoneIds []string `protobuf:"bytes,2,rep,name=trust_zone_ids,json=trustZoneIds,proto3" json:"trust_zone_ids,omitempty"`
+	TrustZoneIds []string `protobuf:"bytes,3,rep,name=trust_zone_ids,json=trustZoneIds,proto3" json:"trust_zone_ids,omitempty"`
 	// Return only identities issued in one of these clusters.
-	ClusterIds []string `protobuf:"bytes,3,rep,name=cluster_ids,json=clusterIds,proto3" json:"cluster_ids,omitempty"`
+	ClusterIds []string `protobuf:"bytes,4,rep,name=cluster_ids,json=clusterIds,proto3" json:"cluster_ids,omitempty"`
 	// Return only identities derived from one of these attestation policies.
-	AttestationPolicyIds []string `protobuf:"bytes,4,rep,name=attestation_policy_ids,json=attestationPolicyIds,proto3" json:"attestation_policy_ids,omitempty"`
+	AttestationPolicyIds []string `protobuf:"bytes,5,rep,name=attestation_policy_ids,json=attestationPolicyIds,proto3" json:"attestation_policy_ids,omitempty"`
+	// Return only identities derived from one of these exchange policies.
+	ExchangePolicyIds []string `protobuf:"bytes,6,rep,name=exchange_policy_ids,json=exchangePolicyIds,proto3" json:"exchange_policy_ids,omitempty"`
 	// Return only identities issued to one of these workloads.
-	WorkloadIds []string `protobuf:"bytes,5,rep,name=workload_ids,json=workloadIds,proto3" json:"workload_ids,omitempty"`
+	WorkloadIds []string `protobuf:"bytes,7,rep,name=workload_ids,json=workloadIds,proto3" json:"workload_ids,omitempty"`
 	// Return only identities with one of these SPIFFE IDs.
-	SpiffeIds     []string `protobuf:"bytes,6,rep,name=spiffe_ids,json=spiffeIds,proto3" json:"spiffe_ids,omitempty"`
+	SpiffeIds     []string `protobuf:"bytes,8,rep,name=spiffe_ids,json=spiffeIds,proto3" json:"spiffe_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -282,6 +286,13 @@ func (*ListIdentitiesRequest_Filter) Descriptor() ([]byte, []int) {
 	return file_cofide_identity_v1beta1_service_proto_rawDescGZIP(), []int{2, 0}
 }
 
+func (x *ListIdentitiesRequest_Filter) GetIdentityIds() []string {
+	if x != nil {
+		return x.IdentityIds
+	}
+	return nil
+}
+
 func (x *ListIdentitiesRequest_Filter) GetOrgIds() []string {
 	if x != nil {
 		return x.OrgIds
@@ -310,6 +321,13 @@ func (x *ListIdentitiesRequest_Filter) GetAttestationPolicyIds() []string {
 	return nil
 }
 
+func (x *ListIdentitiesRequest_Filter) GetExchangePolicyIds() []string {
+	if x != nil {
+		return x.ExchangePolicyIds
+	}
+	return nil
+}
+
 func (x *ListIdentitiesRequest_Filter) GetWorkloadIds() []string {
 	if x != nil {
 		return x.WorkloadIds
@@ -333,21 +351,23 @@ const file_cofide_identity_v1beta1_service_proto_rawDesc = "" +
 	"\videntity_id\x18\x01 \x01(\tB\x03\xe0A\x02R\n" +
 	"identityId\"T\n" +
 	"\x13GetIdentityResponse\x12=\n" +
-	"\bidentity\x18\x01 \x01(\v2!.cofide.identity.v1beta1.IdentityR\bidentity\"\xc0\x03\n" +
+	"\bidentity\x18\x01 \x01(\v2!.cofide.identity.v1beta1.IdentityR\bidentity\"\x9d\x04\n" +
 	"\x15ListIdentitiesRequest\x12R\n" +
 	"\x06filter\x18\x01 \x01(\v25.cofide.identity.v1beta1.ListIdentitiesRequest.FilterB\x03\xe0A\x01R\x06filter\x12R\n" +
 	"\n" +
 	"pagination\x18\x02 \x01(\v2-.cofide.common.pagination.v1beta1.PageRequestB\x03\xe0A\x01R\n" +
-	"pagination\x1a\xfe\x01\n" +
-	"\x06Filter\x12\x1c\n" +
-	"\aorg_ids\x18\x01 \x03(\tB\x03\xe0A\x01R\x06orgIds\x12)\n" +
-	"\x0etrust_zone_ids\x18\x02 \x03(\tB\x03\xe0A\x01R\ftrustZoneIds\x12$\n" +
-	"\vcluster_ids\x18\x03 \x03(\tB\x03\xe0A\x01R\n" +
+	"pagination\x1a\xdb\x02\n" +
+	"\x06Filter\x12&\n" +
+	"\fidentity_ids\x18\x01 \x03(\tB\x03\xe0A\x01R\videntityIds\x12\x1c\n" +
+	"\aorg_ids\x18\x02 \x03(\tB\x03\xe0A\x01R\x06orgIds\x12)\n" +
+	"\x0etrust_zone_ids\x18\x03 \x03(\tB\x03\xe0A\x01R\ftrustZoneIds\x12$\n" +
+	"\vcluster_ids\x18\x04 \x03(\tB\x03\xe0A\x01R\n" +
 	"clusterIds\x129\n" +
-	"\x16attestation_policy_ids\x18\x04 \x03(\tB\x03\xe0A\x01R\x14attestationPolicyIds\x12&\n" +
-	"\fworkload_ids\x18\x05 \x03(\tB\x03\xe0A\x01R\vworkloadIds\x12\"\n" +
+	"\x16attestation_policy_ids\x18\x05 \x03(\tB\x03\xe0A\x01R\x14attestationPolicyIds\x123\n" +
+	"\x13exchange_policy_ids\x18\x06 \x03(\tB\x03\xe0A\x01R\x11exchangePolicyIds\x12&\n" +
+	"\fworkload_ids\x18\a \x03(\tB\x03\xe0A\x01R\vworkloadIds\x12\"\n" +
 	"\n" +
-	"spiffe_ids\x18\x06 \x03(\tB\x03\xe0A\x01R\tspiffeIds\"\xab\x01\n" +
+	"spiffe_ids\x18\b \x03(\tB\x03\xe0A\x01R\tspiffeIds\"\xab\x01\n" +
 	"\x16ListIdentitiesResponse\x12A\n" +
 	"\n" +
 	"identities\x18\x01 \x03(\v2!.cofide.identity.v1beta1.IdentityR\n" +
