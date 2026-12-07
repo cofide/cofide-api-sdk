@@ -56,8 +56,7 @@ func (c *federationClient) GetFederation(ctx context.Context, federationID strin
 }
 
 // GetFederationByTrustZones retrieves a federation by the local trust zone that trusts the remote one. The order
-// matters, since swapping the two IDs identifies a different federation. A federation can only have a remote trust
-// zone for now, so this finds any federation, but it cannot find one whose remote is of another kind if one is added.
+// matters, since swapping the two IDs identifies a different federation.
 func (c *federationClient) GetFederationByTrustZones(ctx context.Context, trustZoneID string, remoteTrustZoneID string) (*federationpb.Federation, error) {
 	return c.getFederation(ctx, &federationpb.GetFederationRequest{
 		Identifier: &federationpb.GetFederationRequest_TrustZones{
