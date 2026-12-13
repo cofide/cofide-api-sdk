@@ -33,6 +33,7 @@ const (
 	TrustZoneServerService_ListTrustZoneServers_FullMethodName        = "/proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService/ListTrustZoneServers"
 	TrustZoneServerService_UpdateTrustZoneServer_FullMethodName       = "/proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService/UpdateTrustZoneServer"
 	TrustZoneServerService_UpdateTrustZoneServerStatus_FullMethodName = "/proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService/UpdateTrustZoneServerStatus"
+	TrustZoneServerService_CreateJoinToken_FullMethodName             = "/proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService/CreateJoinToken"
 )
 
 // TrustZoneServerServiceClient is the client API for TrustZoneServerService service.
@@ -56,6 +57,10 @@ type TrustZoneServerServiceClient interface {
 	UpdateTrustZoneServer(ctx context.Context, in *UpdateTrustZoneServerRequest, opts ...grpc.CallOption) (*UpdateTrustZoneServerResponse, error)
 	// Update the status of a trust zone server.
 	UpdateTrustZoneServerStatus(ctx context.Context, in *UpdateTrustZoneServerStatusRequest, opts ...grpc.CallOption) (*UpdateTrustZoneServerStatusResponse, error)
+	// Create a join token for a TrustZoneServer.
+	// The server presents the token to authenticate its registration with
+	// cofide.trust_zone.v1beta1.TrustZoneService.RegisterTrustZoneServer.
+	CreateJoinToken(ctx context.Context, in *CreateJoinTokenRequest, opts ...grpc.CallOption) (*CreateJoinTokenResponse, error)
 }
 
 type trustZoneServerServiceClient struct {
@@ -126,6 +131,16 @@ func (c *trustZoneServerServiceClient) UpdateTrustZoneServerStatus(ctx context.C
 	return out, nil
 }
 
+func (c *trustZoneServerServiceClient) CreateJoinToken(ctx context.Context, in *CreateJoinTokenRequest, opts ...grpc.CallOption) (*CreateJoinTokenResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateJoinTokenResponse)
+	err := c.cc.Invoke(ctx, TrustZoneServerService_CreateJoinToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TrustZoneServerServiceServer is the server API for TrustZoneServerService service.
 // All implementations should embed UnimplementedTrustZoneServerServiceServer
 // for forward compatibility.
@@ -147,6 +162,10 @@ type TrustZoneServerServiceServer interface {
 	UpdateTrustZoneServer(context.Context, *UpdateTrustZoneServerRequest) (*UpdateTrustZoneServerResponse, error)
 	// Update the status of a trust zone server.
 	UpdateTrustZoneServerStatus(context.Context, *UpdateTrustZoneServerStatusRequest) (*UpdateTrustZoneServerStatusResponse, error)
+	// Create a join token for a TrustZoneServer.
+	// The server presents the token to authenticate its registration with
+	// cofide.trust_zone.v1beta1.TrustZoneService.RegisterTrustZoneServer.
+	CreateJoinToken(context.Context, *CreateJoinTokenRequest) (*CreateJoinTokenResponse, error)
 }
 
 // UnimplementedTrustZoneServerServiceServer should be embedded to have
@@ -173,6 +192,9 @@ func (UnimplementedTrustZoneServerServiceServer) UpdateTrustZoneServer(context.C
 }
 func (UnimplementedTrustZoneServerServiceServer) UpdateTrustZoneServerStatus(context.Context, *UpdateTrustZoneServerStatusRequest) (*UpdateTrustZoneServerStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateTrustZoneServerStatus not implemented")
+}
+func (UnimplementedTrustZoneServerServiceServer) CreateJoinToken(context.Context, *CreateJoinTokenRequest) (*CreateJoinTokenResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateJoinToken not implemented")
 }
 func (UnimplementedTrustZoneServerServiceServer) testEmbeddedByValue() {}
 
@@ -302,6 +324,24 @@ func _TrustZoneServerService_UpdateTrustZoneServerStatus_Handler(srv interface{}
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TrustZoneServerService_CreateJoinToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateJoinTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TrustZoneServerServiceServer).CreateJoinToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TrustZoneServerService_CreateJoinToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TrustZoneServerServiceServer).CreateJoinToken(ctx, req.(*CreateJoinTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TrustZoneServerService_ServiceDesc is the grpc.ServiceDesc for TrustZoneServerService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -332,6 +372,10 @@ var TrustZoneServerService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateTrustZoneServerStatus",
 			Handler:    _TrustZoneServerService_UpdateTrustZoneServerStatus_Handler,
+		},
+		{
+			MethodName: "CreateJoinToken",
+			Handler:    _TrustZoneServerService_CreateJoinToken_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

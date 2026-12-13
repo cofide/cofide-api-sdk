@@ -20,6 +20,7 @@ const (
 	fakeClusterID                = "fake-cluster-id"
 	fakeKubernetesNamespace      = "fake-kubernetes-namespace"
 	fakeKubernetesServiceAccount = "fake-kubernetes-service-account"
+	fakeJoinToken                = "fake-join-token"
 )
 
 // TestTrustZoneServerClient_Unimplemented tests TrustZoneServerClient against an unimplemented server.
@@ -50,6 +51,13 @@ func TestTrustZoneServerClient_Unimplemented(t *testing.T) {
 	trustZone, err = client.UpdateTrustZoneServer(t.Context(), nil, nil)
 	test.RequireUnimplemented(t, err)
 	assert.Nil(t, trustZone)
+
+	err = client.UpdateTrustZoneServerStatus(t.Context(), "", trustzoneserverpb.TrustZoneServerStatus_TRUST_ZONE_SERVER_STATUS_PROVISIONED)
+	test.RequireUnimplemented(t, err)
+
+	token, err := client.CreateJoinToken(t.Context(), "")
+	test.RequireUnimplemented(t, err)
+	assert.Empty(t, token)
 }
 
 func TestTrustZoneServerClient(t *testing.T) {
@@ -84,6 +92,10 @@ func TestTrustZoneServerClient(t *testing.T) {
 
 	err = client.UpdateTrustZoneServerStatus(t.Context(), trustZoneServer.Id, trustzoneserverpb.TrustZoneServerStatus_TRUST_ZONE_SERVER_STATUS_PROVISIONED)
 	require.NoError(t, err)
+
+	token, err := client.CreateJoinToken(t.Context(), fakeTrustZoneServerID)
+	require.NoError(t, err)
+	assert.Equal(t, fakeJoinToken, token)
 }
 
 type fakeTrustZoneServerService struct {
@@ -119,6 +131,11 @@ func (f *fakeTrustZoneServerService) UpdateTrustZoneServer(ctx context.Context, 
 func (f *fakeTrustZoneServerService) UpdateTrustZoneServerStatus(ctx context.Context, req *trustzoneserversvcpb.UpdateTrustZoneServerStatusRequest) (*trustzoneserversvcpb.UpdateTrustZoneServerStatusResponse, error) {
 	assert.EqualExportedValues(f.t, fakeTrustZoneServer().Id, req.TrustZoneServerId)
 	return &trustzoneserversvcpb.UpdateTrustZoneServerStatusResponse{}, nil
+}
+
+func (f *fakeTrustZoneServerService) CreateJoinToken(ctx context.Context, req *trustzoneserversvcpb.CreateJoinTokenRequest) (*trustzoneserversvcpb.CreateJoinTokenResponse, error) {
+	assert.Equal(f.t, fakeTrustZoneServerID, req.GetTrustZoneServerId())
+	return &trustzoneserversvcpb.CreateJoinTokenResponse{JoinToken: fakeJoinToken}, nil
 }
 
 func fakeTrustZoneServer() *trustzoneserverpb.TrustZoneServer {

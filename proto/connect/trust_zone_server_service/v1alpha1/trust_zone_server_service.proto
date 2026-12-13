@@ -32,6 +32,10 @@ service TrustZoneServerService {
   rpc UpdateTrustZoneServer(UpdateTrustZoneServerRequest) returns (UpdateTrustZoneServerResponse) {}
   // Update the status of a trust zone server.
   rpc UpdateTrustZoneServerStatus(UpdateTrustZoneServerStatusRequest) returns (UpdateTrustZoneServerStatusResponse) {}
+  // Create a join token for a TrustZoneServer.
+  // The server presents the token to authenticate its registration with
+  // cofide.trust_zone.v1beta1.TrustZoneService.RegisterTrustZoneServer.
+  rpc CreateJoinToken(CreateJoinTokenRequest) returns (CreateJoinTokenResponse) {}
 }
 
 message CreateTrustZoneServerRequest {
@@ -111,3 +115,16 @@ message UpdateTrustZoneServerStatusRequest {
 }
 
 message UpdateTrustZoneServerStatusResponse {}
+
+message CreateJoinTokenRequest {
+  // The TrustZoneServer to create a join token for.
+  string trust_zone_server_id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference).type = "proto.trust_zone_server.v1alpha1/TrustZoneServer"
+  ];
+}
+
+message CreateJoinTokenResponse {
+  // The join token, a credential for registering the TrustZoneServer.
+  string join_token = 1;
+}
