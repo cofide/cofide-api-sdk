@@ -152,6 +152,11 @@ func (c *fakeTrustZoneServerClient) UpdateTrustZoneServerStatus(ctx context.Cont
 	return nil
 }
 
+// CreateJoinToken is not yet implemented by the fake, and returns an Unimplemented error.
+func (c *fakeTrustZoneServerClient) CreateJoinToken(ctx context.Context, trustZoneServerID string) (string, error) {
+	return "", status.Error(codes.Unimplemented, "CreateJoinToken is not implemented by the fake TrustZoneServerClient")
+}
+
 func clone(trustZoneServer *trustzoneserverpb.TrustZoneServer) *trustzoneserverpb.TrustZoneServer {
 	return proto.Clone(trustZoneServer).(*trustzoneserverpb.TrustZoneServer)
 }
