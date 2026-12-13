@@ -6,7 +6,7 @@ go 1.26.10
 // module, including in CI, and doesn't apply to consumers. Update it for Go
 // releases with fixes, and keep the go directive at the minimum version
 // consumers need.
-toolchain go1.26.11
+toolchain go1.26.12
 
 // NOTE: Take care to avoid forcing unnecessary upgrades on consumers when
 // updating dependencies.
@@ -26,9 +26,9 @@ require (
 	github.com/davecgh/go-spew v1.1.1 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/pmezard/go-difflib v1.0.0 // indirect
-	golang.org/x/net v0.60.0 // indirect
-	golang.org/x/sys v0.48.0 // indirect
-	golang.org/x/text v0.42.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
