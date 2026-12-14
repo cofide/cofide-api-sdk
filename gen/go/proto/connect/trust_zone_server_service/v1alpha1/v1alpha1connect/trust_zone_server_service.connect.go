@@ -59,6 +59,9 @@ const (
 	// TrustZoneServerServiceUpdateTrustZoneServerStatusProcedure is the fully-qualified name of the
 	// TrustZoneServerService's UpdateTrustZoneServerStatus RPC.
 	TrustZoneServerServiceUpdateTrustZoneServerStatusProcedure = "/proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService/UpdateTrustZoneServerStatus"
+	// TrustZoneServerServiceCreateJoinTokenProcedure is the fully-qualified name of the
+	// TrustZoneServerService's CreateJoinToken RPC.
+	TrustZoneServerServiceCreateJoinTokenProcedure = "/proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService/CreateJoinToken"
 )
 
 // TrustZoneServerServiceClient is a client for the
@@ -79,6 +82,10 @@ type TrustZoneServerServiceClient interface {
 	UpdateTrustZoneServer(context.Context, *connect.Request[v1alpha1.UpdateTrustZoneServerRequest]) (*connect.Response[v1alpha1.UpdateTrustZoneServerResponse], error)
 	// Update the status of a trust zone server.
 	UpdateTrustZoneServerStatus(context.Context, *connect.Request[v1alpha1.UpdateTrustZoneServerStatusRequest]) (*connect.Response[v1alpha1.UpdateTrustZoneServerStatusResponse], error)
+	// Create a join token for a TrustZoneServer.
+	// The server presents the token to authenticate its registration with
+	// cofide.trust_zone.v1beta1.TrustZoneService.RegisterTrustZoneServer.
+	CreateJoinToken(context.Context, *connect.Request[v1alpha1.CreateJoinTokenRequest]) (*connect.Response[v1alpha1.CreateJoinTokenResponse], error)
 }
 
 // NewTrustZoneServerServiceClient constructs a client for the
@@ -129,6 +136,12 @@ func NewTrustZoneServerServiceClient(httpClient connect.HTTPClient, baseURL stri
 			connect.WithSchema(trustZoneServerServiceMethods.ByName("UpdateTrustZoneServerStatus")),
 			connect.WithClientOptions(opts...),
 		),
+		createJoinToken: connect.NewClient[v1alpha1.CreateJoinTokenRequest, v1alpha1.CreateJoinTokenResponse](
+			httpClient,
+			baseURL+TrustZoneServerServiceCreateJoinTokenProcedure,
+			connect.WithSchema(trustZoneServerServiceMethods.ByName("CreateJoinToken")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -140,6 +153,7 @@ type trustZoneServerServiceClient struct {
 	listTrustZoneServers        *connect.Client[v1alpha1.ListTrustZoneServersRequest, v1alpha1.ListTrustZoneServersResponse]
 	updateTrustZoneServer       *connect.Client[v1alpha1.UpdateTrustZoneServerRequest, v1alpha1.UpdateTrustZoneServerResponse]
 	updateTrustZoneServerStatus *connect.Client[v1alpha1.UpdateTrustZoneServerStatusRequest, v1alpha1.UpdateTrustZoneServerStatusResponse]
+	createJoinToken             *connect.Client[v1alpha1.CreateJoinTokenRequest, v1alpha1.CreateJoinTokenResponse]
 }
 
 // CreateTrustZoneServer calls
@@ -178,6 +192,12 @@ func (c *trustZoneServerServiceClient) UpdateTrustZoneServerStatus(ctx context.C
 	return c.updateTrustZoneServerStatus.CallUnary(ctx, req)
 }
 
+// CreateJoinToken calls
+// proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.CreateJoinToken.
+func (c *trustZoneServerServiceClient) CreateJoinToken(ctx context.Context, req *connect.Request[v1alpha1.CreateJoinTokenRequest]) (*connect.Response[v1alpha1.CreateJoinTokenResponse], error) {
+	return c.createJoinToken.CallUnary(ctx, req)
+}
+
 // TrustZoneServerServiceHandler is an implementation of the
 // proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService service.
 type TrustZoneServerServiceHandler interface {
@@ -196,6 +216,10 @@ type TrustZoneServerServiceHandler interface {
 	UpdateTrustZoneServer(context.Context, *connect.Request[v1alpha1.UpdateTrustZoneServerRequest]) (*connect.Response[v1alpha1.UpdateTrustZoneServerResponse], error)
 	// Update the status of a trust zone server.
 	UpdateTrustZoneServerStatus(context.Context, *connect.Request[v1alpha1.UpdateTrustZoneServerStatusRequest]) (*connect.Response[v1alpha1.UpdateTrustZoneServerStatusResponse], error)
+	// Create a join token for a TrustZoneServer.
+	// The server presents the token to authenticate its registration with
+	// cofide.trust_zone.v1beta1.TrustZoneService.RegisterTrustZoneServer.
+	CreateJoinToken(context.Context, *connect.Request[v1alpha1.CreateJoinTokenRequest]) (*connect.Response[v1alpha1.CreateJoinTokenResponse], error)
 }
 
 // NewTrustZoneServerServiceHandler builds an HTTP handler from the service implementation. It
@@ -241,6 +265,12 @@ func NewTrustZoneServerServiceHandler(svc TrustZoneServerServiceHandler, opts ..
 		connect.WithSchema(trustZoneServerServiceMethods.ByName("UpdateTrustZoneServerStatus")),
 		connect.WithHandlerOptions(opts...),
 	)
+	trustZoneServerServiceCreateJoinTokenHandler := connect.NewUnaryHandler(
+		TrustZoneServerServiceCreateJoinTokenProcedure,
+		svc.CreateJoinToken,
+		connect.WithSchema(trustZoneServerServiceMethods.ByName("CreateJoinToken")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case TrustZoneServerServiceCreateTrustZoneServerProcedure:
@@ -255,6 +285,8 @@ func NewTrustZoneServerServiceHandler(svc TrustZoneServerServiceHandler, opts ..
 			trustZoneServerServiceUpdateTrustZoneServerHandler.ServeHTTP(w, r)
 		case TrustZoneServerServiceUpdateTrustZoneServerStatusProcedure:
 			trustZoneServerServiceUpdateTrustZoneServerStatusHandler.ServeHTTP(w, r)
+		case TrustZoneServerServiceCreateJoinTokenProcedure:
+			trustZoneServerServiceCreateJoinTokenHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -286,4 +318,8 @@ func (UnimplementedTrustZoneServerServiceHandler) UpdateTrustZoneServer(context.
 
 func (UnimplementedTrustZoneServerServiceHandler) UpdateTrustZoneServerStatus(context.Context, *connect.Request[v1alpha1.UpdateTrustZoneServerStatusRequest]) (*connect.Response[v1alpha1.UpdateTrustZoneServerStatusResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.UpdateTrustZoneServerStatus is not implemented"))
+}
+
+func (UnimplementedTrustZoneServerServiceHandler) CreateJoinToken(context.Context, *connect.Request[v1alpha1.CreateJoinTokenRequest]) (*connect.Response[v1alpha1.CreateJoinTokenResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.CreateJoinToken is not implemented"))
 }

@@ -19,6 +19,8 @@ type TrustZoneServerClient interface {
 	ListTrustZoneServers(ctx context.Context, filter *trustzoneserversvcpb.ListTrustZoneServersRequest_Filter) ([]*trustzoneserverpb.TrustZoneServer, error)
 	UpdateTrustZoneServer(ctx context.Context, trustZoneServer *trustzoneserverpb.TrustZoneServer, updateMask *trustzoneserversvcpb.UpdateTrustZoneServerRequest_UpdateMask) (*trustzoneserverpb.TrustZoneServer, error)
 	UpdateTrustZoneServerStatus(ctx context.Context, trustZoneServerID string, status trustzoneserverpb.TrustZoneServerStatus) error
+	// CreateJoinToken creates a join token for the trust zone server to register with.
+	CreateJoinToken(ctx context.Context, trustZoneServerID string) (string, error)
 }
 
 type trustZoneServerClient struct {
@@ -98,4 +100,15 @@ func (c *trustZoneServerClient) UpdateTrustZoneServerStatus(
 		Status:            status,
 	})
 	return err
+}
+
+func (c *trustZoneServerClient) CreateJoinToken(ctx context.Context, trustZoneServerID string) (string, error) {
+	resp, err := c.trustZoneServerClient.CreateJoinToken(ctx, &trustzoneserversvcpb.CreateJoinTokenRequest{
+		TrustZoneServerId: trustZoneServerID,
+	})
+	if err != nil {
+		return "", err
+	}
+
+	return resp.GetJoinToken(), nil
 }

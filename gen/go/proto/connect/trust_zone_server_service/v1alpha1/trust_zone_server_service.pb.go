@@ -560,6 +560,96 @@ func (*UpdateTrustZoneServerStatusResponse) Descriptor() ([]byte, []int) {
 	return file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_rawDescGZIP(), []int{11}
 }
 
+type CreateJoinTokenRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The TrustZoneServer to create a join token for.
+	TrustZoneServerId string `protobuf:"bytes,1,opt,name=trust_zone_server_id,json=trustZoneServerId,proto3" json:"trust_zone_server_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *CreateJoinTokenRequest) Reset() {
+	*x = CreateJoinTokenRequest{}
+	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateJoinTokenRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateJoinTokenRequest) ProtoMessage() {}
+
+func (x *CreateJoinTokenRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateJoinTokenRequest.ProtoReflect.Descriptor instead.
+func (*CreateJoinTokenRequest) Descriptor() ([]byte, []int) {
+	return file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *CreateJoinTokenRequest) GetTrustZoneServerId() string {
+	if x != nil {
+		return x.TrustZoneServerId
+	}
+	return ""
+}
+
+type CreateJoinTokenResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The join token, a credential for registering the TrustZoneServer.
+	JoinToken     string `protobuf:"bytes,1,opt,name=join_token,json=joinToken,proto3" json:"join_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateJoinTokenResponse) Reset() {
+	*x = CreateJoinTokenResponse{}
+	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateJoinTokenResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateJoinTokenResponse) ProtoMessage() {}
+
+func (x *CreateJoinTokenResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateJoinTokenResponse.ProtoReflect.Descriptor instead.
+func (*CreateJoinTokenResponse) Descriptor() ([]byte, []int) {
+	return file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *CreateJoinTokenResponse) GetJoinToken() string {
+	if x != nil {
+		return x.JoinToken
+	}
+	return ""
+}
+
 type ListTrustZoneServersRequest_Filter struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TrustZoneId   string                 `protobuf:"bytes,1,opt,name=trust_zone_id,json=trustZoneId,proto3" json:"trust_zone_id,omitempty"`
@@ -571,7 +661,7 @@ type ListTrustZoneServersRequest_Filter struct {
 
 func (x *ListTrustZoneServersRequest_Filter) Reset() {
 	*x = ListTrustZoneServersRequest_Filter{}
-	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[12]
+	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -583,7 +673,7 @@ func (x *ListTrustZoneServersRequest_Filter) String() string {
 func (*ListTrustZoneServersRequest_Filter) ProtoMessage() {}
 
 func (x *ListTrustZoneServersRequest_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[12]
+	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -632,7 +722,7 @@ type UpdateTrustZoneServerRequest_UpdateMask struct {
 
 func (x *UpdateTrustZoneServerRequest_UpdateMask) Reset() {
 	*x = UpdateTrustZoneServerRequest_UpdateMask{}
-	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[13]
+	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -644,7 +734,7 @@ func (x *UpdateTrustZoneServerRequest_UpdateMask) String() string {
 func (*UpdateTrustZoneServerRequest_UpdateMask) ProtoMessage() {}
 
 func (x *UpdateTrustZoneServerRequest_UpdateMask) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[13]
+	mi := &file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -721,14 +811,22 @@ const file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_se
 	"\x14trust_zone_server_id\x18\x01 \x01(\tB8\xe0A\x02\xfaA2\n" +
 	"0proto.trust_zone_server.v1alpha1/TrustZoneServerR\x11trustZoneServerId\x12T\n" +
 	"\x06status\x18\x02 \x01(\x0e27.proto.trust_zone_server.v1alpha1.TrustZoneServerStatusB\x03\xe0A\x02R\x06status\"%\n" +
-	"#UpdateTrustZoneServerStatusResponse2\x8f\t\n" +
+	"#UpdateTrustZoneServerStatusResponse\"\x83\x01\n" +
+	"\x16CreateJoinTokenRequest\x12i\n" +
+	"\x14trust_zone_server_id\x18\x01 \x01(\tB8\xe0A\x02\xfaA2\n" +
+	"0proto.trust_zone_server.v1alpha1/TrustZoneServerR\x11trustZoneServerId\"8\n" +
+	"\x17CreateJoinTokenResponse\x12\x1d\n" +
+	"\n" +
+	"join_token\x18\x01 \x01(\tR\tjoinToken2\xba\n" +
+	"\n" +
 	"\x16TrustZoneServerService\x12\xba\x01\n" +
 	"\x15CreateTrustZoneServer\x12N.proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerRequest\x1aO.proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerResponse\"\x00\x12\xbd\x01\n" +
 	"\x16DestroyTrustZoneServer\x12O.proto.connect.trust_zone_server_service.v1alpha1.DestroyTrustZoneServerRequest\x1aP.proto.connect.trust_zone_server_service.v1alpha1.DestroyTrustZoneServerResponse\"\x00\x12\xb1\x01\n" +
 	"\x12GetTrustZoneServer\x12K.proto.connect.trust_zone_server_service.v1alpha1.GetTrustZoneServerRequest\x1aL.proto.connect.trust_zone_server_service.v1alpha1.GetTrustZoneServerResponse\"\x00\x12\xb7\x01\n" +
 	"\x14ListTrustZoneServers\x12M.proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersRequest\x1aN.proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersResponse\"\x00\x12\xba\x01\n" +
 	"\x15UpdateTrustZoneServer\x12N.proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest\x1aO.proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerResponse\"\x00\x12\xcc\x01\n" +
-	"\x1bUpdateTrustZoneServerStatus\x12T.proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusRequest\x1aU.proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusResponse\"\x00BZZXgithub.com/cofide/cofide-api-sdk/gen/go/proto/connect/trust_zone_server_service/v1alpha1b\x06proto3"
+	"\x1bUpdateTrustZoneServerStatus\x12T.proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusRequest\x1aU.proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusResponse\"\x00\x12\xa8\x01\n" +
+	"\x0fCreateJoinToken\x12H.proto.connect.trust_zone_server_service.v1alpha1.CreateJoinTokenRequest\x1aI.proto.connect.trust_zone_server_service.v1alpha1.CreateJoinTokenResponse\"\x00BZZXgithub.com/cofide/cofide-api-sdk/gen/go/proto/connect/trust_zone_server_service/v1alpha1b\x06proto3"
 
 var (
 	file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_rawDescOnce sync.Once
@@ -742,7 +840,7 @@ func file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_ser
 	return file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_rawDescData
 }
 
-var file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_goTypes = []any{
 	(*CreateTrustZoneServerRequest)(nil),            // 0: proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerRequest
 	(*CreateTrustZoneServerResponse)(nil),           // 1: proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerResponse
@@ -756,35 +854,39 @@ var file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_serv
 	(*UpdateTrustZoneServerResponse)(nil),           // 9: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerResponse
 	(*UpdateTrustZoneServerStatusRequest)(nil),      // 10: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusRequest
 	(*UpdateTrustZoneServerStatusResponse)(nil),     // 11: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusResponse
-	(*ListTrustZoneServersRequest_Filter)(nil),      // 12: proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersRequest.Filter
-	(*UpdateTrustZoneServerRequest_UpdateMask)(nil), // 13: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest.UpdateMask
-	(*v1alpha1.TrustZoneServer)(nil),                // 14: proto.trust_zone_server.v1alpha1.TrustZoneServer
-	(v1alpha1.TrustZoneServerStatus)(0),             // 15: proto.trust_zone_server.v1alpha1.TrustZoneServerStatus
+	(*CreateJoinTokenRequest)(nil),                  // 12: proto.connect.trust_zone_server_service.v1alpha1.CreateJoinTokenRequest
+	(*CreateJoinTokenResponse)(nil),                 // 13: proto.connect.trust_zone_server_service.v1alpha1.CreateJoinTokenResponse
+	(*ListTrustZoneServersRequest_Filter)(nil),      // 14: proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersRequest.Filter
+	(*UpdateTrustZoneServerRequest_UpdateMask)(nil), // 15: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest.UpdateMask
+	(*v1alpha1.TrustZoneServer)(nil),                // 16: proto.trust_zone_server.v1alpha1.TrustZoneServer
+	(v1alpha1.TrustZoneServerStatus)(0),             // 17: proto.trust_zone_server.v1alpha1.TrustZoneServerStatus
 }
 var file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_depIdxs = []int32{
-	14, // 0: proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerRequest.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
-	14, // 1: proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerResponse.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
-	14, // 2: proto.connect.trust_zone_server_service.v1alpha1.GetTrustZoneServerResponse.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
-	12, // 3: proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersRequest.filter:type_name -> proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersRequest.Filter
-	14, // 4: proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersResponse.trust_zone_servers:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
-	14, // 5: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
-	13, // 6: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest.update_mask:type_name -> proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest.UpdateMask
-	14, // 7: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerResponse.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
-	15, // 8: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusRequest.status:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServerStatus
+	16, // 0: proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerRequest.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
+	16, // 1: proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerResponse.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
+	16, // 2: proto.connect.trust_zone_server_service.v1alpha1.GetTrustZoneServerResponse.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
+	14, // 3: proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersRequest.filter:type_name -> proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersRequest.Filter
+	16, // 4: proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersResponse.trust_zone_servers:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
+	16, // 5: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
+	15, // 6: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest.update_mask:type_name -> proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest.UpdateMask
+	16, // 7: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerResponse.trust_zone_server:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServer
+	17, // 8: proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusRequest.status:type_name -> proto.trust_zone_server.v1alpha1.TrustZoneServerStatus
 	0,  // 9: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.CreateTrustZoneServer:input_type -> proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerRequest
 	2,  // 10: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.DestroyTrustZoneServer:input_type -> proto.connect.trust_zone_server_service.v1alpha1.DestroyTrustZoneServerRequest
 	4,  // 11: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.GetTrustZoneServer:input_type -> proto.connect.trust_zone_server_service.v1alpha1.GetTrustZoneServerRequest
 	6,  // 12: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.ListTrustZoneServers:input_type -> proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersRequest
 	8,  // 13: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.UpdateTrustZoneServer:input_type -> proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerRequest
 	10, // 14: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.UpdateTrustZoneServerStatus:input_type -> proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusRequest
-	1,  // 15: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.CreateTrustZoneServer:output_type -> proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerResponse
-	3,  // 16: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.DestroyTrustZoneServer:output_type -> proto.connect.trust_zone_server_service.v1alpha1.DestroyTrustZoneServerResponse
-	5,  // 17: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.GetTrustZoneServer:output_type -> proto.connect.trust_zone_server_service.v1alpha1.GetTrustZoneServerResponse
-	7,  // 18: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.ListTrustZoneServers:output_type -> proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersResponse
-	9,  // 19: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.UpdateTrustZoneServer:output_type -> proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerResponse
-	11, // 20: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.UpdateTrustZoneServerStatus:output_type -> proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusResponse
-	15, // [15:21] is the sub-list for method output_type
-	9,  // [9:15] is the sub-list for method input_type
+	12, // 15: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.CreateJoinToken:input_type -> proto.connect.trust_zone_server_service.v1alpha1.CreateJoinTokenRequest
+	1,  // 16: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.CreateTrustZoneServer:output_type -> proto.connect.trust_zone_server_service.v1alpha1.CreateTrustZoneServerResponse
+	3,  // 17: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.DestroyTrustZoneServer:output_type -> proto.connect.trust_zone_server_service.v1alpha1.DestroyTrustZoneServerResponse
+	5,  // 18: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.GetTrustZoneServer:output_type -> proto.connect.trust_zone_server_service.v1alpha1.GetTrustZoneServerResponse
+	7,  // 19: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.ListTrustZoneServers:output_type -> proto.connect.trust_zone_server_service.v1alpha1.ListTrustZoneServersResponse
+	9,  // 20: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.UpdateTrustZoneServer:output_type -> proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerResponse
+	11, // 21: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.UpdateTrustZoneServerStatus:output_type -> proto.connect.trust_zone_server_service.v1alpha1.UpdateTrustZoneServerStatusResponse
+	13, // 22: proto.connect.trust_zone_server_service.v1alpha1.TrustZoneServerService.CreateJoinToken:output_type -> proto.connect.trust_zone_server_service.v1alpha1.CreateJoinTokenResponse
+	16, // [16:23] is the sub-list for method output_type
+	9,  // [9:16] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
 	9,  // [9:9] is the sub-list for extension extendee
 	0,  // [0:9] is the sub-list for field type_name
@@ -805,7 +907,7 @@ func file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_ser
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_rawDesc), len(file_proto_connect_trust_zone_server_service_v1alpha1_trust_zone_server_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
