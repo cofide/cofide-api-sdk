@@ -17,8 +17,6 @@
   },
   "homepage": "https://github.com/cofide/cofide-api-sdk#readme",
   "dependencies": {
-    "@bufbuild/protobuf": "^2.2.5",
-    "install": "^0.13.0",
-    "npm": "^11.19.1"
+    "@bufbuild/protobuf": "^2.2.5"
   }
 }
