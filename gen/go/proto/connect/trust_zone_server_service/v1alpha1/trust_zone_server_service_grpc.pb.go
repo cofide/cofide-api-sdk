@@ -194,7 +194,7 @@ func (UnimplementedTrustZoneServerServiceServer) UpdateTrustZoneServerStatus(con
 	return nil, status.Error(codes.Unimplemented, "method UpdateTrustZoneServerStatus not implemented")
 }
 func (UnimplementedTrustZoneServerServiceServer) CreateJoinToken(context.Context, *CreateJoinTokenRequest) (*CreateJoinTokenResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateJoinToken not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateJoinToken not implemented")
 }
 func (UnimplementedTrustZoneServerServiceServer) testEmbeddedByValue() {}
 
